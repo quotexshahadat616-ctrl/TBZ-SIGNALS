@@ -50,3 +50,121 @@
     </div>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login System</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family:Arial, sans-serif;
+    background:#0f172a;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.login-box{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    width:320px;
+    box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#16a34a;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#15803d;
+}
+
+#error{
+    color:red;
+    text-align:center;
+    margin-top:10px;
+}
+
+#dashboard{
+    display:none;
+    text-align:center;
+    color:white;
+}
+
+.logout{
+    margin-top:20px;
+    background:red;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box" id="loginPage">
+    <h2>Login</h2>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+    <p id="error"></p>
+</div>
+
+
+<div id="dashboard">
+    <h1>Welcome to Dashboard</h1>
+    <p>You are successfully logged in.</p>
+
+    <button class="logout" onclick="logout()">Logout</button>
+</div>
+
+
+<script>
+function login(){
+
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if(user === "admin" && pass === "1234"){
+        document.getElementById("loginPage").style.display="none";
+        document.getElementById("dashboard").style.display="block";
+    }else{
+        document.getElementById("error").innerText="Wrong Username or Password";
+    }
+
+}
+
+function logout(){
+    location.reload();
+}
+</script>
+
+</body>
+</html>
